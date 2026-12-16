@@ -12,6 +12,7 @@ from timings import flatten, metrics, timings
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "study/raw"
+SERVERS = {"mist": "Mist", "vllm": "vLLM", "vllm-mtp": "vLLM+MTP", "basalt": "Basalt"}
 MODES = {"fast": "Fast", "balanced": "Balanced", "enhanced": "Enhanced Thinking"}
 
 
@@ -72,10 +73,10 @@ def decisions(path, archived):
     assert len(records) == 3 * len(rows)
     print("## Public JevBench-Hard\n")
     print(
-        f"Jev 1.13.0 had {sum(r['jev_correct'] for r in rows)}/{len(rows)} correct. "
-        "HTTP and escalation failures count as incorrect.\n"
+        f"Published Jev 1.13.0 score · {sum(r['jev_correct'] for r in rows)}/{len(rows)}. "
+        "HTTP and escalation failures count as wrong.\n"
     )
-    print("| Mode | Correct | Accuracy | Errors | Wins vs Jev | Losses | Exact p | Adjusted p |")
+    print("| Mode | Correct | Accuracy | Errors | Only Mist | Only Jev | Exact p | Adjusted p |")
     print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     changes = Counter()
     for mode, name in MODES.items():
@@ -100,21 +101,18 @@ def decisions(path, archived):
                 if result is None:
                     changes["failed"] += 1
                 elif record["second"] is None:
-                    changes["direct correct" if ok else "direct wrong"] += 1
+                    changes["correct without review" if ok else "wrong without review"] += 1
                 elif record["index"] == row["expected_index"]:
-                    changes["kept correct" if ok else "regressed"] += 1
+                    changes["stayed correct" if ok else "regressed"] += 1
                 else:
-                    changes["fixed" if ok else "kept wrong"] += 1
+                    changes["corrected" if ok else "stayed wrong"] += 1
         p = exact(wins, losses)
         print(
             f"| {name} | {correct}/{len(rows)} | {correct / len(rows):.1%} | {failed} | "
             f"{wins} | {losses} | {p:.5g} | {min(1, len(MODES) * p):.5g} |"
         )
-    print(
-        "\nEnhanced Thinking outcomes include "
-        + ", ".join(f"{n} {label}" for label, n in sorted(changes.items()))
-        + ".\n"
-    )
+    outcomes = " · ".join(f"{n} {label}" for label, n in changes.items())
+    print(f"\n**Enhanced Thinking** · {outcomes}\n")
 
 
 def serving(protocol):
@@ -129,10 +127,11 @@ def serving(protocol):
     print(f"## Streaming completions · {protocol}\n")
     print(
         f"{len(flatten(mist, 'input')):,} timed requests per configuration. "
-        "Rates are median output tokens/s. Changes compare Mist with the faster "
-        "vLLM median at each load. Ranges cover paired trials against that same configuration.\n"
+        "Median output tokens/s. Percentages compare Mist with "
+        "the faster vLLM configuration at each load.\n"
     )
-    print("| Clients | " + " | ".join(names) + " | Change | Paired range |")
+    headers = " | ".join(SERVERS[name] for name in names)
+    print(f"| Clients | {headers} | Change | Paired range |")
     print("| ---: |" + " ---: |" * (len(names) + 2))
     for n, trials in mist.items():
         rates = {name: metrics(group[n])[0] for name, group in runs.items()}
@@ -143,23 +142,26 @@ def serving(protocol):
         print(f"| {n} | {values} | {delta:+.1%} | {min(paired):+.1%} to {max(paired):+.1%} |")
     print()
     if protocol == "repeat":
+        print("Exact output matches\n")
         for a, b in combinations(names, 2):
             left, right = (flatten(runs[k], "textHash") for k in (a, b))
             same = sum(x == y for x, y in zip(left, right, strict=True))
-            print(f"- {a} and {b} produced byte-identical text for {same}/{len(left)} requests.")
+            print(f"- {SERVERS[a]} vs {SERVERS[b]} · {same}/{len(left):,}")
         print()
-    print("| Server | Clients | Median ms | Median first text ms | p95 ms |")
+    print("<details>\n<summary>Request latency in milliseconds</summary>\n")
+    print("| Server | Clients | Median | Median time to first text | p95 |")
     print("| --- | ---: | ---: | ---: | ---: |")
     for name, group in runs.items():
         for n, trials in group.items():
             _, latency, first, tail = metrics(trials)
-            print(f"| {name} | {n} | {latency:,.1f} | {first:,.1f} | {tail:,.1f} |")
-    print()
+            print(f"| {SERVERS[name]} | {n} | {latency:,.1f} | {first:,.1f} | {tail:,.1f} |")
+    print("\n</details>\n")
 
 
 def runtime_control():
     """Compare two native and two container starts of the identical historical build."""
     print("## Mist runtime check\n")
+    print("Median output tokens/s and exact matches against the first run.\n")
     print("| Start | 1 client | 8 clients | 32 clients | 64 clients | Matched texts |")
     print("| --- | ---: | ---: | ---: | ---: | ---: |")
     reference = None
@@ -184,7 +186,8 @@ if __name__ == "__main__":
     if args.decisions:
         decisions(args.decisions, False)
     else:
-        print("# Recomputed results\n")
+        print("# RTX 5090 results · 16 December 2026\n")
+        print("[Methods](METHODS.md) · [Raw data](raw/) · [Verify](../README.md)\n")
         decisions(RAW / "decision-repeat.json", True)
         serving("original")
         serving("repeat")
