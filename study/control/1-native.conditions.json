@@ -1,0 +1,34 @@
+{
+  "before": {
+    "utc": "2026-12-16T19:58:40.173065+00:00",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5090",
+      "driver_version": "620.85.02",
+      "power.limit [W]": "540.00 W",
+      "temperature.gpu": "48.21",
+      "clocks.current.sm [MHz]": "2565 MHz",
+      "memory.used [MiB]": "31640 MiB",
+      "utilization.gpu [%]": "0 %"
+    },
+    "swap_pages": {
+      "pswpin": 2758466,
+      "pswpout": 6220097
+    }
+  },
+  "after": {
+    "utc": "2026-12-16T19:59:10.402519+00:00",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5090",
+      "driver_version": "620.85.02",
+      "power.limit [W]": "540.00 W",
+      "temperature.gpu": "63.73",
+      "clocks.current.sm [MHz]": "2842 MHz",
+      "memory.used [MiB]": "31830 MiB",
+      "utilization.gpu [%]": "84 %"
+    },
+    "swap_pages": {
+      "pswpin": 2759136,
+      "pswpout": 6220097
+    }
+  }
+}

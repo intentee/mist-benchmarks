@@ -1,0 +1,40 @@
+[project]
+name = "mist-vllm-runtime"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "vllm",
+  "flashinfer-jit-cache-sm90a==0.7.7+cu130",
+  "flashinfer-jit-cache-sm89==0.7.7+cu130",
+  "flashinfer-jit-cache-sm80==0.7.7+cu130",
+  "flashinfer-jit-cache-sm120f==0.7.7+cu130",
+  "flashinfer-jit-cache-sm103a==0.7.7+cu130",
+  "flashinfer-jit-cache-sm100a==0.7.7+cu130",
+  "flashinfer-cubin==0.7.7",
+  "flashinfer-jit-cache==0.7.7+cu130",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+flashinfer-jit-cache-sm90a = { index = "flashinfer-cu130" }
+flashinfer-jit-cache-sm89 = { index = "flashinfer-cu130" }
+flashinfer-jit-cache-sm80 = { index = "flashinfer-cu130" }
+flashinfer-jit-cache-sm120f = { index = "flashinfer-cu130" }
+flashinfer-jit-cache-sm103a = { index = "flashinfer-cu130" }
+flashinfer-jit-cache-sm100a = { index = "flashinfer-cu130" }
+vllm = { url = "https://wheels.vllm.ai/3389b9afb6ccad8e1de3a5a759be4693b94a9bea/vllm-0.36.0rc1.dev164%2Bg3389b9afb-cp311-abi3-manylinux_2_28_x86_64.whl" }
+
+flashinfer-cubin = { index = "flashinfer" }
+flashinfer-jit-cache = { url = "https://github.com/flashinfer-ai/flashinfer/releases/download/v0.7.7/flashinfer_jit_cache-0.7.7+cu130-cp39-abi3-manylinux_2_28_x86_64.whl" }
+
+[[tool.uv.index]]
+name = "flashinfer"
+url = "https://flashinfer.ai/whl"
+explicit = true
+
+[[tool.uv.index]]
+name = "flashinfer-cu130"
+url = "https://flashinfer.ai/whl/cu130"
+explicit = true

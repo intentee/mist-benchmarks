@@ -1,0 +1,3 @@
+* text=auto eol=lf
+study/raw/*.json -text
+study/environment/* -text

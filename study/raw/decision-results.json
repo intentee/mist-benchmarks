@@ -1,0 +1,2688 @@
+{
+  "benchmark": "JevBench-Hard, public split",
+  "summary": {
+    "questions": 111,
+    "balanced": {
+      "correct": 90,
+      "accuracy_percent": 81.1
+    },
+    "enhanced": {
+      "correct": 109,
+      "accuracy_percent": 98.2
+    },
+    "failed_second_passes": 1,
+    "completed_second_passes": 67,
+    "jev": {
+      "correct": 81,
+      "accuracy_percent": 73.0
+    }
+  },
+  "dataset": {
+    "url": "https://github.com/fstandhartinger/jevbench/blob/609a664e81f46e03731600bd7bd9f1b7a61257c5/datasets/public/hard.jsonl",
+    "sha256": "89e9e6becb33ed88c1de7d42dcc87531b2fb64cfaef4e1986faf7c37b3f80ebb"
+  },
+  "jev": {
+    "version": "1.13.0",
+    "url": "https://github.com/fstandhartinger/jevbench/blob/609a664e81f46e03731600bd7bd9f1b7a61257c5/results/v1.2/jevbench-v1.2-per-task.json",
+    "sha256": "c772b3b85809f483449ec2a6ae0272347371ed5f40f7faff8394ecf4ee22ae7c",
+    "scoring": "Published outcomes in systems.jev-1.13.0.public_tasks[id][0]. c = correct, w = wrong. No Jev rerun."
+  },
+  "mist": {
+    "commit": "fcbb01f2f49c87b25eeb7c2b8b5b846a9ef97ac4",
+    "model": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+    "gpu": "RTX 5090",
+    "active_slots": 64,
+    "endpoint": "/v1/systemone",
+    "mode": "balanced",
+    "score_temperature": 2.8687,
+    "requests": "Two separate runs in dataset order in batches of up to eight, one question per request. Inputs from DecisionDatasetLoader.load_jevbench_jsonl, sending only model, mode, state, questions (criterion, options) and the threshold in the second run.",
+    "enhanced": {
+      "escalate_below_confidence": 0.9,
+      "rule": "Use second_index when the highest probability is strictly below the threshold. Otherwise use first_index."
+    },
+    "scoring": "Indices are zero-based in the original labels array. Compare balanced.index and enhanced.final_index separately with expected_index. Each question counts once. An invalid escalation returned HTTP 500 and counts as incorrect. No retries."
+  },
+  "items": [
+    {
+      "id": "hard-opus-a-long_policy-01",
+      "expected_index": 3,
+      "jev_correct": true,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.020249187170892635,
+          0.03428598806790921,
+          0.026098449404483765,
+          0.9030912850813729,
+          0.016275090275341506
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.020249187170892635,
+          0.03428598806790921,
+          0.026098449404483765,
+          0.9030912850813729,
+          0.016275090275341506
+        ],
+        "second_index": null,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-opus-a-long_policy-04",
+      "expected_index": 3,
+      "jev_correct": false,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.00569462476263138,
+          0.20145928403141644,
+          0.37177132634707244,
+          0.41321939160626725,
+          0.007855373252612517
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.00569462476263138,
+          0.20145928403141644,
+          0.37177132634707244,
+          0.41321939160626725,
+          0.007855373252612517
+        ],
+        "second_index": 3,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-opus-a-long_policy-08",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.01288101238167487,
+          0.9470657682215725,
+          0.013015991703522339,
+          0.027037227693230238
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.01288101238167487,
+          0.9470657682215725,
+          0.013015991703522339,
+          0.027037227693230238
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-a-long_policy-09",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.04755350476021027,
+          0.03678715552048402,
+          0.908935164324254,
+          0.006724175395051629
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.04755350476021027,
+          0.03678715552048402,
+          0.908935164324254,
+          0.006724175395051629
+        ],
+        "second_index": null,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-a-long_policy-11",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.03782569766764863,
+          0.9621743023323513
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.03782569766764863,
+          0.9621743023323513
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-a-long_policy-13",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.03856765782649006,
+          0.96143234217351
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.03856765782649006,
+          0.96143234217351
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-a-long_policy-17",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.006680590236477225,
+          0.05685565751663551,
+          0.9177081419616375,
+          0.012543282216251997,
+          0.006212328068997797
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.006680590236477225,
+          0.05685565751663551,
+          0.9177081419616375,
+          0.012543282216251997,
+          0.006212328068997797
+        ],
+        "second_index": null,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-a-long_policy-19",
+      "expected_index": 0,
+      "jev_correct": false,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.875129299094535,
+          0.12487070090546494
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.875129299094535,
+          0.12487070090546494
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-a-probability-03",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.3974191237371847,
+          0.6025808762628153
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.3974191237371847,
+          0.6025808762628153
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-a-probability-04",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.05143912152397977,
+          0.15729154837265266,
+          0.7912693301033676
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.05143912152397977,
+          0.15729154837265266,
+          0.7912693301033676
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-a-probability-07",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.14244181695754982,
+          0.8148524174788723,
+          0.04270576556357791
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.14244181695754982,
+          0.8148524174788723,
+          0.04270576556357791
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-a-probability-08",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.641641019970625,
+          0.3583589800293751
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.641641019970625,
+          0.3583589800293751
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-a-temporal_numeric-03",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.42073827931227464,
+          0.5792617206877253
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.42073827931227464,
+          0.5792617206877253
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-a-temporal_numeric-06",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.5716942498115228,
+          0.42830575018847716
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.5716942498115228,
+          0.42830575018847716
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-a-temporal_numeric-07",
+      "expected_index": 2,
+      "jev_correct": false,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.32371362487122096,
+          0.3040787073351344,
+          0.07503875583816005,
+          0.18445840063143842,
+          0.11271051132404618
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.32371362487122096,
+          0.3040787073351344,
+          0.07503875583816005,
+          0.18445840063143842,
+          0.11271051132404618
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-a-temporal_numeric-09",
+      "expected_index": 0,
+      "jev_correct": false,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.8781365920520584,
+          0.12186340794794175
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.8781365920520584,
+          0.12186340794794175
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-a-temporal_numeric-12",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.1515207696356409,
+          0.25695275115983257,
+          0.48546683372863464,
+          0.10605964547589197
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.1515207696356409,
+          0.25695275115983257,
+          0.48546683372863464,
+          0.10605964547589197
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-b-ambiguous-02",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.014053279066389214,
+          0.9776279993688232,
+          0.008318721564787667
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.014053279066389214,
+          0.9776279993688232,
+          0.008318721564787667
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-b-ambiguous-03",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.11141017000385856,
+          0.8775431546212217,
+          0.011046675374919686
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.11141017000385856,
+          0.8775431546212217,
+          0.011046675374919686
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-b-ambiguous-07",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.6078627855938334,
+          0.35138172338833457,
+          0.04075549101783197
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.6078627855938334,
+          0.35138172338833457,
+          0.04075549101783197
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-b-ambiguous-09",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9130730640002795,
+          0.0719871756339841,
+          0.014939760365736512
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9130730640002795,
+          0.0719871756339841,
+          0.014939760365736512
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-b-ambiguous-10",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.8650773764096666,
+          0.06957122629488312,
+          0.06535139729545027
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.8650773764096666,
+          0.06957122629488312,
+          0.06535139729545027
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-b-ambiguous-11",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.0067605119468740985,
+          0.016284257863757777,
+          0.9769552301893681
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.0067605119468740985,
+          0.016284257863757777,
+          0.9769552301893681
+        ],
+        "second_index": null,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-b-ambiguous-13",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9808249302173728,
+          0.0061663735283651044,
+          0.007724432779206346,
+          0.00528426347505558
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9808249302173728,
+          0.0061663735283651044,
+          0.007724432779206346,
+          0.00528426347505558
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-b-multi_hop-03",
+      "expected_index": 2,
+      "jev_correct": false,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.20866781547113636,
+          0.3300413118934615,
+          0.4008210829623825,
+          0.06046978967301978
+        ]
+      },
+      "enhanced": {
+        "http_status": 500,
+        "error": "escalated_option_label_invalid",
+        "first_index": null,
+        "probabilities": null,
+        "second_index": null,
+        "final_index": null
+      }
+    },
+    {
+      "id": "hard-opus-b-multi_hop-04",
+      "expected_index": 2,
+      "jev_correct": false,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.07298429275944981,
+          0.17632437004103785,
+          0.13655162806330345,
+          0.365668938967497,
+          0.026784046137255053,
+          0.22168672403145678
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.07298429275944981,
+          0.17632437004103785,
+          0.13655162806330345,
+          0.365668938967497,
+          0.026784046137255053,
+          0.22168672403145678
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-b-multi_hop-05",
+      "expected_index": 2,
+      "jev_correct": false,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.01663519728358596,
+          0.05673828335217426,
+          0.06795767462146397,
+          0.7860113543121481,
+          0.07265749043062783
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.01663519728358596,
+          0.05673828335217426,
+          0.06795767462146397,
+          0.7860113543121481,
+          0.07265749043062783
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-b-multi_hop-07",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.07265766858758269,
+          0.34704541092956714,
+          0.31091374504699065,
+          0.1374593829709434,
+          0.09659168068177226,
+          0.03533211178314401
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.07265766858758269,
+          0.34704541092956714,
+          0.31091374504699065,
+          0.1374593829709434,
+          0.09659168068177226,
+          0.03533211178314401
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-b-multi_hop-08",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9681567481725113,
+          0.03184325182748871
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9681567481725113,
+          0.03184325182748871
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-b-probability-01",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.08889378011492259,
+          0.874302703698633,
+          0.03680351618644431
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.08889378011492259,
+          0.874302703698633,
+          0.03680351618644431
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-b-probability-02",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.0332914232585645,
+          0.945176462995439,
+          0.02153211374599653
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.0332914232585645,
+          0.945176462995439,
+          0.02153211374599653
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-b-probability-03",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.10646711903180642,
+          0.8935328809681937
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.10646711903180642,
+          0.8935328809681937
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-b-probability-04",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.18076319356566056,
+          0.3649750495869425,
+          0.45426175684739706
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.18076319356566056,
+          0.3649750495869425,
+          0.45426175684739706
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-b-probability-06",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.3197896520946614,
+          0.1164371543494706,
+          0.5637731935558681
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.3197896520946614,
+          0.1164371543494706,
+          0.5637731935558681
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-b-tradeoff-01",
+      "expected_index": 2,
+      "jev_correct": false,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.6052272852830742,
+          0.034479207416033775,
+          0.26367946651816626,
+          0.06742742957390076,
+          0.029186611208824948
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.6052272852830742,
+          0.034479207416033775,
+          0.26367946651816626,
+          0.06742742957390076,
+          0.029186611208824948
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-b-tradeoff-03",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.19936077132548263,
+          0.5133142441233302,
+          0.10076074519150718,
+          0.18656423935968003
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.19936077132548263,
+          0.5133142441233302,
+          0.10076074519150718,
+          0.18656423935968003
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-b-tradeoff-06",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.3924953241155323,
+          0.6075046758844678
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.3924953241155323,
+          0.6075046758844678
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-b-tradeoff-07",
+      "expected_index": 4,
+      "jev_correct": true,
+      "balanced": {
+        "index": 4,
+        "probabilities": [
+          0.0074744666151746455,
+          0.014661919048742025,
+          0.219710984812272,
+          0.10241887455649054,
+          0.6557337549673209
+        ]
+      },
+      "enhanced": {
+        "first_index": 4,
+        "probabilities": [
+          0.0074744666151746455,
+          0.014661919048742025,
+          0.219710984812272,
+          0.10241887455649054,
+          0.6557337549673209
+        ],
+        "second_index": 4,
+        "final_index": 4
+      }
+    },
+    {
+      "id": "hard-opus-b-tradeoff-08",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.4122276344488343,
+          0.5877723655511656
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.4122276344488343,
+          0.5877723655511656
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-b-tradeoff-12",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.007842261007482653,
+          0.9791809183177054,
+          0.006914674075617238,
+          0.004558431602315817,
+          0.0015037149968788568
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.007842261007482653,
+          0.9791809183177054,
+          0.006914674075617238,
+          0.004558431602315817,
+          0.0015037149968788568
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-c-long_policy-02",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.011127580301598331,
+          0.0532164650513184,
+          0.8894644913614245,
+          0.03731738266857197,
+          0.008874080617086767
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.011127580301598331,
+          0.0532164650513184,
+          0.8894644913614245,
+          0.03731738266857197,
+          0.008874080617086767
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-c-long_policy-03",
+      "expected_index": 4,
+      "jev_correct": false,
+      "balanced": {
+        "index": 4,
+        "probabilities": [
+          0.11774700466439647,
+          0.1301100578973187,
+          0.02790187550858639,
+          0.059406764047721425,
+          0.5008327088884128,
+          0.16400158899356426
+        ]
+      },
+      "enhanced": {
+        "first_index": 4,
+        "probabilities": [
+          0.11774700466439647,
+          0.1301100578973187,
+          0.02790187550858639,
+          0.059406764047721425,
+          0.5008327088884128,
+          0.16400158899356426
+        ],
+        "second_index": 4,
+        "final_index": 4
+      }
+    },
+    {
+      "id": "hard-opus-c-long_policy-04",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.16235993660071435,
+          0.8376400633992858
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.16235993660071435,
+          0.8376400633992858
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-c-long_policy-05",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.3260725329927215,
+          0.2603168472446889,
+          0.36056272760084573,
+          0.05304789216174394
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.3260725329927215,
+          0.2603168472446889,
+          0.36056272760084573,
+          0.05304789216174394
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-c-long_policy-08",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.04342432069653994,
+          0.8199922619082227,
+          0.12747544891004595,
+          0.009107968485191305
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.04342432069653994,
+          0.8199922619082227,
+          0.12747544891004595,
+          0.009107968485191305
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-c-long_policy-10",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.053345479529906856,
+          0.4002020575611892,
+          0.2082498870019425,
+          0.3382025759069614
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.053345479529906856,
+          0.4002020575611892,
+          0.2082498870019425,
+          0.3382025759069614
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-c-long_policy-11",
+      "expected_index": 0,
+      "jev_correct": false,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.7327295788762883,
+          0.2672704211237118
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.7327295788762883,
+          0.2672704211237118
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-c-probability-03",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.22923109141978323,
+          0.5669713899065163,
+          0.20379751867370038
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.22923109141978323,
+          0.5669713899065163,
+          0.20379751867370038
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-opus-c-temporal_numeric-02",
+      "expected_index": 1,
+      "jev_correct": false,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.865375273086114,
+          0.1346247269138861
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.865375273086114,
+          0.1346247269138861
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-c-temporal_numeric-03",
+      "expected_index": 0,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.19448812523792333,
+          0.44282506557911505,
+          0.18728344686227288,
+          0.1365282407762693,
+          0.03887512154441946
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.19448812523792333,
+          0.44282506557911505,
+          0.18728344686227288,
+          0.1365282407762693,
+          0.03887512154441946
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-opus-c-temporal_numeric-04",
+      "expected_index": 3,
+      "jev_correct": false,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.13706453782409236,
+          0.34267686757946075,
+          0.0793322294518464,
+          0.3572985637497083,
+          0.08362780139489227
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.13706453782409236,
+          0.34267686757946075,
+          0.0793322294518464,
+          0.3572985637497083,
+          0.08362780139489227
+        ],
+        "second_index": 3,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-opus-c-temporal_numeric-06",
+      "expected_index": 3,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.09189881294542182,
+          0.3577627185100468,
+          0.11490967940432256,
+          0.15203900503091172,
+          0.030987034658935,
+          0.2524027494503622
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.09189881294542182,
+          0.3577627185100468,
+          0.11490967940432256,
+          0.15203900503091172,
+          0.030987034658935,
+          0.2524027494503622
+        ],
+        "second_index": 3,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-opus-c-temporal_numeric-08",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.07895770324874003,
+          0.27870452934426276,
+          0.09052846180488719,
+          0.5161258870667619,
+          0.03568341853534812
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.07895770324874003,
+          0.27870452934426276,
+          0.09052846180488719,
+          0.5161258870667619,
+          0.03568341853534812
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-opus-c-temporal_numeric-12",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.33655030511069306,
+          0.2720690645155468,
+          0.39138063037376003
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.33655030511069306,
+          0.2720690645155468,
+          0.39138063037376003
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-sol-a-adversarial-01",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.003408768191703027,
+          0.9901446254496554,
+          0.0029773362380724356,
+          0.003469270120569156
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.003408768191703027,
+          0.9901446254496554,
+          0.0029773362380724356,
+          0.003469270120569156
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-a-adversarial-06",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9706656087454143,
+          0.029334391254585646
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9706656087454143,
+          0.029334391254585646
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-a-adversarial-07",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9704414626513393,
+          0.0261103330919165,
+          0.0018469462396653836,
+          0.0016012580170788398
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9704414626513393,
+          0.0261103330919165,
+          0.0018469462396653836,
+          0.0016012580170788398
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-a-adversarial-08",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.040480527399817154,
+          0.9595194726001828
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.040480527399817154,
+          0.9595194726001828
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-a-adversarial-09",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.009321510612544215,
+          0.06278639663482313,
+          0.882067073365113,
+          0.045825019387519705
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.009321510612544215,
+          0.06278639663482313,
+          0.882067073365113,
+          0.045825019387519705
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-sol-a-adversarial-11",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9821529978048142,
+          0.009435945244312727,
+          0.006785095621856665,
+          0.001625961329016354
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9821529978048142,
+          0.009435945244312727,
+          0.006785095621856665,
+          0.001625961329016354
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-a-multi_hop-01",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.029142690894015968,
+          0.9350608840286583,
+          0.015766303116601228,
+          0.020030121960724515
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.029142690894015968,
+          0.9350608840286583,
+          0.015766303116601228,
+          0.020030121960724515
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-a-multi_hop-02",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.14315825383327746,
+          0.19800805138010247,
+          0.6230286563731331,
+          0.035805038413486985
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.14315825383327746,
+          0.19800805138010247,
+          0.6230286563731331,
+          0.035805038413486985
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-sol-a-multi_hop-05",
+      "expected_index": 3,
+      "jev_correct": true,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.050236623985677416,
+          0.03700270918153924,
+          0.004524659475059491,
+          0.9082360073577238
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.050236623985677416,
+          0.03700270918153924,
+          0.004524659475059491,
+          0.9082360073577238
+        ],
+        "second_index": null,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-sol-a-multi_hop-07",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.0030188753659060666,
+          0.007909877696980339,
+          0.9843153282682751,
+          0.004755918668838585
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.0030188753659060666,
+          0.007909877696980339,
+          0.9843153282682751,
+          0.004755918668838585
+        ],
+        "second_index": null,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-sol-a-multi_hop-08",
+      "expected_index": 3,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.006612162005653161,
+          0.5734021809515742,
+          0.0308214604289987,
+          0.38916419661377394
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.006612162005653161,
+          0.5734021809515742,
+          0.0308214604289987,
+          0.38916419661377394
+        ],
+        "second_index": 3,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-sol-a-multi_hop-09",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.20187120937533912,
+          0.6265966597030257,
+          0.05900228509930371,
+          0.11252984582233147
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.20187120937533912,
+          0.6265966597030257,
+          0.05900228509930371,
+          0.11252984582233147
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-a-multi_hop-10",
+      "expected_index": 3,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.009517766813603003,
+          0.07913097677519149,
+          0.6682034856262565,
+          0.24314777078494898
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.009517766813603003,
+          0.07913097677519149,
+          0.6682034856262565,
+          0.24314777078494898
+        ],
+        "second_index": 3,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-sol-a-multi_hop-12",
+      "expected_index": 3,
+      "jev_correct": true,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.023739529970793583,
+          0.13894006384633065,
+          0.10304381205902717,
+          0.7342765941238485
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.023739529970793583,
+          0.13894006384633065,
+          0.10304381205902717,
+          0.7342765941238485
+        ],
+        "second_index": 3,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-sol-a-trap-02",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.982607367890274,
+          0.017392632109725865
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.982607367890274,
+          0.017392632109725865
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-a-trap-04",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9634615939388356,
+          0.03653840606116449
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9634615939388356,
+          0.03653840606116449
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-a-trap-05",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.7262748687145592,
+          0.029802715094367122,
+          0.23440704415865699,
+          0.009515372032416777
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.7262748687145592,
+          0.029802715094367122,
+          0.23440704415865699,
+          0.009515372032416777
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-a-trap-06",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.002259932487327211,
+          0.9907348342212134,
+          0.004392105752889019,
+          0.002613127538570399
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.002259932487327211,
+          0.9907348342212134,
+          0.004392105752889019,
+          0.002613127538570399
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-a-trap-08",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.01790196391845962,
+          0.9756506600183253,
+          0.004175436501699812,
+          0.002271939561515123
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.01790196391845962,
+          0.9756506600183253,
+          0.004175436501699812,
+          0.002271939561515123
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-a-trap-10",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.0018588834253454873,
+          0.0032582933486216396,
+          0.9926364628837497,
+          0.0022463603422830563
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.0018588834253454873,
+          0.0032582933486216396,
+          0.9926364628837497,
+          0.0022463603422830563
+        ],
+        "second_index": null,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-sol-a-trap-13",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9801070864888825,
+          0.019892913511117567
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9801070864888825,
+          0.019892913511117567
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-a-trap-15",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.8894842364542287,
+          0.11051576354577117
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.8894842364542287,
+          0.11051576354577117
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-b-judge_hard-01",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.09028254456867368,
+          0.9097174554313263
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.09028254456867368,
+          0.9097174554313263
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-judge_hard-02",
+      "expected_index": 0,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.18992593677710967,
+          0.8100740632228903
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.18992593677710967,
+          0.8100740632228903
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-b-judge_hard-05",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.48360557012988087,
+          0.5163944298701192
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.48360557012988087,
+          0.5163944298701192
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-judge_hard-08",
+      "expected_index": 0,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.10535248859047362,
+          0.8946475114095264
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.10535248859047362,
+          0.8946475114095264
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-b-judge_hard-10",
+      "expected_index": 0,
+      "jev_correct": false,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.5431170463079268,
+          0.45688295369207327
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.5431170463079268,
+          0.45688295369207327
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-b-judge_hard-14",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9938386754901501,
+          0.006161324509849851
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9938386754901501,
+          0.006161324509849851
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-b-judge_hard-15",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.033745866467698754,
+          0.9662541335323012
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.033745866467698754,
+          0.9662541335323012
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-judge_hard-18",
+      "expected_index": 0,
+      "jev_correct": false,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9064899005205308,
+          0.09351009947946913
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9064899005205308,
+          0.09351009947946913
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-b-long_policy-01",
+      "expected_index": 3,
+      "jev_correct": true,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.10907246169040935,
+          0.062211758974934604,
+          0.15652278273314554,
+          0.6721929966015104
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.10907246169040935,
+          0.062211758974934604,
+          0.15652278273314554,
+          0.6721929966015104
+        ],
+        "second_index": 3,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-sol-b-long_policy-02",
+      "expected_index": 3,
+      "jev_correct": true,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.017101797448527255,
+          0.0061378777840808635,
+          0.017304417905261396,
+          0.9594559068621306
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.017101797448527255,
+          0.0061378777840808635,
+          0.017304417905261396,
+          0.9594559068621306
+        ],
+        "second_index": null,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-sol-b-long_policy-05",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.008438333220502333,
+          0.8752585252296101,
+          0.10750196572328252,
+          0.008801175826604963
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.008438333220502333,
+          0.8752585252296101,
+          0.10750196572328252,
+          0.008801175826604963
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-long_policy-06",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.031467718881396815,
+          0.6626511766357309,
+          0.20322395964909598,
+          0.10265714483377636
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.031467718881396815,
+          0.6626511766357309,
+          0.20322395964909598,
+          0.10265714483377636
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-routing_hard-01",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.0038088297519852862,
+          0.9859618196738361,
+          0.006792439709374564,
+          0.0017856087331021774,
+          0.0016513021317018644
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.0038088297519852862,
+          0.9859618196738361,
+          0.006792439709374564,
+          0.0017856087331021774,
+          0.0016513021317018644
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-routing_hard-02",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.020489058502042426,
+          0.967895226490223,
+          0.005853563400146099,
+          0.004060313672248793,
+          0.0017018379353398142
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.020489058502042426,
+          0.967895226490223,
+          0.005853563400146099,
+          0.004060313672248793,
+          0.0017018379353398142
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-routing_hard-03",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.0024935757885223403,
+          0.9852203562158416,
+          0.004334483401382517,
+          0.0034965370385210007,
+          0.004455047555732501
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.0024935757885223403,
+          0.9852203562158416,
+          0.004334483401382517,
+          0.0034965370385210007,
+          0.004455047555732501
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-routing_hard-07",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.003794265235150552,
+          0.9844738781641239,
+          0.006398373109677109,
+          0.003560563708497015,
+          0.0017729197825512675
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.003794265235150552,
+          0.9844738781641239,
+          0.006398373109677109,
+          0.003560563708497015,
+          0.0017729197825512675
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-routing_hard-09",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.0081482449789478,
+          0.9724866239001497,
+          0.011206676301900302,
+          0.00564293683879897,
+          0.0025155179802031644
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.0081482449789478,
+          0.9724866239001497,
+          0.011206676301900302,
+          0.00564293683879897,
+          0.0025155179802031644
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-temporal_numeric-01",
+      "expected_index": 2,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.15830126014317691,
+          0.4310400737723676,
+          0.07531145366578688,
+          0.3353472124186685
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.15830126014317691,
+          0.4310400737723676,
+          0.07531145366578688,
+          0.3353472124186685
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-sol-b-temporal_numeric-02",
+      "expected_index": 3,
+      "jev_correct": false,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.5566937293287242,
+          0.12375188379251033,
+          0.048252549186423216,
+          0.2713018376923424
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.5566937293287242,
+          0.12375188379251033,
+          0.048252549186423216,
+          0.2713018376923424
+        ],
+        "second_index": 3,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-sol-b-temporal_numeric-03",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.3805656874988902,
+          0.14207252726557754,
+          0.35703783032749964,
+          0.12032395490803255
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.3805656874988902,
+          0.14207252726557754,
+          0.35703783032749964,
+          0.12032395490803255
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-b-temporal_numeric-04",
+      "expected_index": 0,
+      "jev_correct": false,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.041496679224913305,
+          0.8789729822832199,
+          0.0795303384918667
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.041496679224913305,
+          0.8789729822832199,
+          0.0795303384918667
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-c-judge_hard-03",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.97663647014254,
+          0.023363529857460052
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.97663647014254,
+          0.023363529857460052
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-c-judge_hard-05",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.2226170584672281,
+          0.777382941532772
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.2226170584672281,
+          0.777382941532772
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-c-judge_hard-07",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.5986066309422212,
+          0.4013933690577788
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.5986066309422212,
+          0.4013933690577788
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-c-judge_hard-08",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.8142224261439002,
+          0.18577757385609978
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.8142224261439002,
+          0.18577757385609978
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-c-judge_hard-09",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.3306713153427677,
+          0.6693286846572324
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.3306713153427677,
+          0.6693286846572324
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-c-judge_hard-10",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.1630655363640554,
+          0.8369344636359447
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.1630655363640554,
+          0.8369344636359447
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-c-judge_hard-11",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9904076621782749,
+          0.009592337821725179
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9904076621782749,
+          0.009592337821725179
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-c-judge_hard-13",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.5016138247089004,
+          0.4983861752910996
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.5016138247089004,
+          0.4983861752910996
+        ],
+        "second_index": 0,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-c-judge_hard-15",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.37829833243865646,
+          0.6217016675613435
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.37829833243865646,
+          0.6217016675613435
+        ],
+        "second_index": 1,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-c-multi_hop-07",
+      "expected_index": 3,
+      "jev_correct": true,
+      "balanced": {
+        "index": 3,
+        "probabilities": [
+          0.012568129771787857,
+          0.020552597507348745,
+          0.01742237258312007,
+          0.9494569001377433
+        ]
+      },
+      "enhanced": {
+        "first_index": 3,
+        "probabilities": [
+          0.012568129771787857,
+          0.020552597507348745,
+          0.01742237258312007,
+          0.9494569001377433
+        ],
+        "second_index": null,
+        "final_index": 3
+      }
+    },
+    {
+      "id": "hard-sol-c-multi_hop-09",
+      "expected_index": 0,
+      "jev_correct": true,
+      "balanced": {
+        "index": 0,
+        "probabilities": [
+          0.9403503447202181,
+          0.009733310783217144,
+          0.01133484434895959,
+          0.03858150014760524
+        ]
+      },
+      "enhanced": {
+        "first_index": 0,
+        "probabilities": [
+          0.9403503447202181,
+          0.009733310783217144,
+          0.01133484434895959,
+          0.03858150014760524
+        ],
+        "second_index": null,
+        "final_index": 0
+      }
+    },
+    {
+      "id": "hard-sol-c-multi_hop-11",
+      "expected_index": 2,
+      "jev_correct": true,
+      "balanced": {
+        "index": 2,
+        "probabilities": [
+          0.09524009142669992,
+          0.11338018420164177,
+          0.7210847651149324,
+          0.07029495925672603
+        ]
+      },
+      "enhanced": {
+        "first_index": 2,
+        "probabilities": [
+          0.09524009142669992,
+          0.11338018420164177,
+          0.7210847651149324,
+          0.07029495925672603
+        ],
+        "second_index": 2,
+        "final_index": 2
+      }
+    },
+    {
+      "id": "hard-sol-c-multi_hop-12",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.009894596123755837,
+          0.9833846294372485,
+          0.003643370419508332,
+          0.00307740401948728
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.009894596123755837,
+          0.9833846294372485,
+          0.003643370419508332,
+          0.00307740401948728
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    },
+    {
+      "id": "hard-sol-c-multi_hop-13",
+      "expected_index": 1,
+      "jev_correct": true,
+      "balanced": {
+        "index": 1,
+        "probabilities": [
+          0.008105893583512814,
+          0.9831979556395979,
+          0.0048818100360382985,
+          0.0038143407408510795
+        ]
+      },
+      "enhanced": {
+        "first_index": 1,
+        "probabilities": [
+          0.008105893583512814,
+          0.9831979556395979,
+          0.0048818100360382985,
+          0.0038143407408510795
+        ],
+        "second_index": null,
+        "final_index": 1
+      }
+    }
+  ]
+}
